@@ -1,63 +1,50 @@
-# Safedrive---Simulador-ADAS-Advanced-Driver-Assistance-Systems-
-Simulador de assistente de direção em Python
+# SafeDrive – Simulador ADAS
 
-Projeto acadêmico desenvolvido na disciplina de Algoritmos e Programação I, da Faculdade de Computação e Informática da Universidade Presbiteriana Mackenzie.
+Simulador, em Python, de um sistema de assistência ao motorista (ADAS). Ele recebe a velocidade e a leitura dos sensores do carro e avalia o risco de colisão e de saída de faixa.
 
-Sobre o projeto
+Projeto da disciplina Algoritmos e Programação I, do 1º semestre de Ciência da Computação no Mackenzie.
 
-O SafeDrive é um simulador simplificado de um sistema ADAS (Advanced Driver Assistance Systems).
+## Como funciona
 
-O programa recebe dados de telemetria e sensores do veículo e utiliza regras matemáticas e condicionais para avaliar possíveis situações de risco, como aproximação de um veículo à frente e invasão das faixas laterais.
+1. **Sensores:** recebe três leituras de distância e usa a mediana, para descartar uma leitura errada.
+2. **Distância segura:** calcula com base na velocidade, no tempo de reação e no atrito da pista.
+3. **Colisão frontal:** classifica como `SEGURO`, `ATENÇÃO` ou `RISCO DE COLISÃO` e decide se aciona a frenagem automática (AEB).
+4. **Faixas:** verifica a margem lateral, que aumenta acima de 80 km/h.
+5. **Status geral:** junta as avaliações em uma decisão final.
 
-O projeto foi desenvolvido com foco na aplicação prática de conceitos fundamentais de programação, como funções, operadores relacionais, operadores lógicos, condicionais e modularização.
+## Como executar
 
-Funcionalidades
+Precisa do Python 3.
 
-O sistema realiza cinco etapas principais:
+```bash
+python safedrive.py
+```
 
-Fusão de sensores: recebe três leituras de distância e determina a mediana como distância validada.
-Cálculo da distância segura: considera a velocidade do veículo, o tempo de reação definido pelo modo de condução e o atrito da pista.
-Análise de colisão frontal: calcula a velocidade relativa e classifica a situação como SEGURO, ATENÇÃO ou RISCO DE COLISÃO.
-Assistente de faixa: calcula uma margem lateral de segurança que aumenta conforme a velocidade do veículo.
-Decisão geral: combina as avaliações frontal e lateral e determina o status geral do sistema.
-Modos de condução
+O programa não mostra perguntas na tela. Digite um valor por linha, nesta ordem:
 
-O tempo de reação utilizado no cálculo depende do modo selecionado:
+| Ordem | Valor | Exemplo |
+|---|---|---|
+| 1 | Velocidade do carro (km/h) | 100 |
+| 2 | Velocidade do carro da frente (km/h) | 60 |
+| 3 a 5 | Três leituras de distância (m) | 30, 32 e 90 |
+| 6 | Atrito da pista | 0.7 |
+| 7 | Modo: 1 esportivo, 2 normal, 3 seguro | 2 |
+| 8 | Distância da faixa esquerda (m) | 1.2 |
+| 9 | Distância da faixa direita (m) | 0.6 |
 
-Modo	Tempo de reação
-Esportivo	1.0 s
-Normal	1.5 s
-Seguro	2.0 s
-Tecnologias
-Python
-Operadores matemáticos, relacionais e lógicos
-Estruturas condicionais
-Funções
-Modularização
-Restrições do projeto
+Resultado desse exemplo:
 
-Como parte dos requisitos da disciplina, a implementação foi realizada sem:
+```text
+Distância validada: 32.00 m
+Distância segura: 97.85 m
+Status frontal: RISCO DE COLISÃO
+AEB: ACIONADO
+Margem lateral exigida: 0.70 m
+Faixa esquerda: NORMAL
+Faixa direita: PERIGO DE INVASÃO
+STATUS GERAL: INTERVENÇÃO CRÍTICA EXIGIDA
+```
 
-listas, tuplas, dicionários ou outras estruturas de dados;
-for ou while;
-sort(), min(), max() ou bibliotecas de estatística;
-classes.
+## Restrições do trabalho
 
-Essas restrições tiveram como objetivo praticar a construção da lógica utilizando principalmente funções e estruturas condicionais.
-
-Estrutura da solução
-
-O programa foi dividido em funções responsáveis por diferentes partes do sistema:
-
-mediana() — determina a distância validada a partir dos três sensores;
-modofun() — define o tempo de reação de acordo com o modo de condução;
-distancia() — calcula a distância segura;
-colisaofun() — analisa o risco de colisão frontal e o acionamento do AEB;
-faixas() — avalia a distância das faixas laterais;
-geralfun() — determina o status geral do sistema;
-chama() — recebe as entradas, executa as funções e apresenta os resultados.
-Objetivo acadêmico
-
-O objetivo principal deste projeto foi transformar um conjunto de regras e fórmulas em uma solução funcional utilizando os conceitos fundamentais estudados em Algoritmos e Programação I.
-
-Projeto acadêmico — 1º semestre de Computação.
+O enunciado não permitia listas, laços, classes nem funções prontas como `sort()`, `min()` e `max()`. Por isso, a mediana foi feita só com condicionais.
